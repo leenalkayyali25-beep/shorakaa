@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "183901681004",
+    "project_id": "sales-rep2-c25e0",
+    "storage_bucket": "sales-rep2-c25e0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:183901681004:android:1f732b32c246232e32af49",
+        "android_client_info": {
+          "package_name": "com.example.sales_rep2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfClemh7GX9Mfkd3altRizfWu1LW3znkc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
