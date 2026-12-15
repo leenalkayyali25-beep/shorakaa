@@ -18,18 +18,20 @@ class LoginCubit extends Cubit<LoginState> {
 
     try {
       final data = await repo.login(username: username, password: password);
+      print('LOGIN DATA RAW: $data');
 
-      final successValue = (data is Map) ? data['success'] : null;
-      final bool isSuccess = (successValue == 1) || (successValue == true);
+      final mapData = (data is Map) ? Map<String, dynamic>.from(data) : <String, dynamic>{};
+      final successValue = mapData['success'] ?? mapData['status'] ?? mapData['ok'];
+      final bool isSuccess = (successValue == 1) || (successValue == true) || (successValue == '1');
 
       if (isSuccess) {
-        final seller = data['seller'];
-        final sellerUsername = seller['username'] ?? '';
-        final sellerId = seller['id']?.toString() ?? '';
-        
-        // جلب المناطق وحفظها في Hive للأوفلاين
-        final List<String> addresses = data['address'] != null 
-            ? List<String>.from(data['address']) 
+        final seller = mapData['seller'] ?? mapData['user'] ?? mapData['data'] ?? {};
+        final sellerMap = seller is Map ? Map<String, dynamic>.from(seller) : <String, dynamic>{};
+        final sellerUsername = sellerMap['username'] ?? sellerMap['name'] ?? sellerMap['user_name'] ?? '';
+        final sellerId = sellerMap['id']?.toString() ?? sellerMap['seller_id']?.toString() ?? '';
+
+        final List<String> addresses = mapData['address'] != null
+            ? List<String>.from(mapData['address'])
             : [];
 
         await CacheHelper.saveData(key: 'username', value: sellerUsername);
@@ -59,13 +61,18 @@ class LoginCubit extends Cubit<LoginState> {
         
         emit(LoginSuccess(data));
       } else {
-        final message = (data is Map && (data['msg'] != null && data['msg'].toString().isNotEmpty))
-            ? data['msg'].toString()
+        final message = (data is Map)
+            ? (data['msg'] ?? data['message'] ?? data['error'] ?? 'حدث خطأ أثناء تسجيل الدخول')
             : 'حدث خطأ أثناء تسجيل الدخول';
-        emit(LoginError(message));
+        emit(LoginError(message.toString()));
       }
     } catch (e) {
-      emit(LoginError("يرجى الاتصال بالإنترنت ثم  إعادة المحاولة"));
+      print('LOGIN ERROR: $e');
+      if (e is Exception) {
+        emit(LoginError(e.toString().replaceAll('Exception: ', '')));
+      } else {
+        emit(LoginError('يرجى الاتصال بالإنترنت ثم إعادة المحاولة'));
+      }
     }
   }
 }

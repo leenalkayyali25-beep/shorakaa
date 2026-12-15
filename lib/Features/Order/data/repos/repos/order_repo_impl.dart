@@ -17,7 +17,7 @@ class VisitRepositoryImpl implements VisitRepository {
 
     try {
       final response = await dio.post(
-        'https://api.yourdomain.com/api/set-order',
+        'https://makeup2.shorakaa-sy.com/public/api/set-order',
         data: visitRequest.toJson(),
         options: Options(
           headers: {
@@ -66,7 +66,7 @@ class VisitRepositoryImpl implements VisitRepository {
 
     try {
       final response = await dio.post(
-        'https://api.yourdomain.com/api/getOrders?page=$page',
+        'https://makeup2.shorakaa-sy.com/public/api/getOrders?page=$page',
         data: {
           "cseller": sellerId,
         },

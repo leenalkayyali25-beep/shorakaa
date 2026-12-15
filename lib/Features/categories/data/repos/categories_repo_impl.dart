@@ -31,7 +31,7 @@ class CategoriesRepositoryImpl implements CategoriesRepository {
       }
 
       final response = await apiService.post(
-        endPoint: 'https://api.yourdomain.com/api/login',
+        endPoint: 'https://makeup2.shorakaa-sy.com/public/api/login',
         data: {
           "Username": username,
           "UserPassword": password,

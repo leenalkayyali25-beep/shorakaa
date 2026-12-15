@@ -99,19 +99,34 @@ class _ProductDetailModalState extends State<ProductDetailModal> {
                     ),
                   ),
 
-                  // صورة المنتج مع دعم الكاش للأوفلاين
-                  Center(
-                    child: CachedNetworkImage(
-                      imageUrl: widget.product.image,
-                      width: 200,
-                      height: 200,
-                      fit: BoxFit.cover,
-                      placeholder: (context, url) => const Center(
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      ),
-                      errorWidget: (context, url, error) =>
-                          const Icon(Icons.image_not_supported, size: 50, color: Colors.grey),
-                    ),
+                  // صورة المنتج بحجم أقصى ضخم ووضوح كامل
+                  Builder(
+                    builder: (context) {
+                      final imageSize = (MediaQuery.of(context).size.width * 0.85).clamp(240.0, 360.0);
+                      return Center(
+                        child: Container(
+                          width: imageSize,
+                          height: imageSize,
+                          decoration: BoxDecoration(
+                            color: Colors.grey.shade50,
+                            borderRadius: BorderRadius.circular(20),
+                            border: Border.all(color: Colors.grey.shade200, width: 0.8),
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(20),
+                            child: CachedNetworkImage(
+                              imageUrl: widget.product.image,
+                              fit: BoxFit.contain,
+                              placeholder: (context, url) => const Center(
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              ),
+                              errorWidget: (context, url, error) =>
+                                  const Icon(Icons.image_not_supported, size: 70, color: Colors.grey),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
 
                   customDivider(),
@@ -149,7 +164,7 @@ class _ProductDetailModalState extends State<ProductDetailModal> {
 
                     ),
                     Text(
-                        '${widget.product.price} ${widget.product.priceType ?? 'ل.س'}',
+                        '${widget.product.priceF} ${widget.product.priceType ?? 'ل.س'}',
                       style: AppTheme.body.copyWith(
                           color: Colors.black,
                           fontSize: 14
@@ -174,7 +189,7 @@ class _ProductDetailModalState extends State<ProductDetailModal> {
                         textAlign: TextAlign.right,
                     ),
                     Text(
-                        '${widget.product.priceF} ${widget.product.priceType ?? 'ل.س'}',
+                        '${widget.product.price} ${widget.product.priceType ?? 'ل.س'}',
                       style: AppTheme.body.copyWith(
                           color: Colors.black,
                           fontSize: 14

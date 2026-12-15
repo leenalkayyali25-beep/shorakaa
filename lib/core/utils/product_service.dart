@@ -8,7 +8,7 @@ class ProductService {
   Future<void> fetchAndStoreProducts() async {
     if (box.containsKey('products')) return;
 
-    final url = Uri.parse('https://api.yourdomain.com/api/');
+    final url = Uri.parse('https://makeup2.shorakaa-sy.com/public/api/');
     final response = await http.get(url);
 
     if (response.statusCode == 200) {

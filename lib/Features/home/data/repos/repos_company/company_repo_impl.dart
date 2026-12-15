@@ -12,7 +12,7 @@ import 'package:sales_rep2/Features/categories/data/models/category_model.dart';
 class HomeCompanyRepositoryImpl implements HomeCompanyRepository {
   final Dio dio;
 
-  static const String baseUrl = 'https://api.yourdomain.com/api';
+  static const String baseUrl = 'https://makeup2.shorakaa-sy.com/public/api';
 
   HomeCompanyRepositoryImpl(this.dio);
 
@@ -97,6 +97,7 @@ class HomeCompanyRepositoryImpl implements HomeCompanyRepository {
         Map<int, Category> categoriesMap = {};
         Map<int, Product> productsMap = {};
 
+        int globalProductIndex = 0;
         for (var bJson in brandsList) {
           final brand = Brand.fromJson(bJson);
           brandsMap[brand.id] = brand;
@@ -110,9 +111,11 @@ class HomeCompanyRepositoryImpl implements HomeCompanyRepository {
               final List? pList = cJson['products'];
               if (pList != null) {
                 for (var pJson in pList) {
-                  pJson['category_id'] = category.id; 
-                  final product = Product.fromJson(pJson);
-                  productsMap[product.id] = product;
+                  if (pJson is Map<String, dynamic>) {
+                    pJson['category_id'] = category.id;
+                    final product = Product.fromJson(pJson, index: globalProductIndex++);
+                    productsMap[product.id] = product;
+                  }
                 }
               }
             }

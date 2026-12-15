@@ -99,7 +99,7 @@ class BottomNavBar extends StatelessWidget {
 }
 
 class _BottomItem extends StatelessWidget {
-  final IconData icon;
+  final FaIconData icon;
   final String label;
   final bool isActive;
   final VoidCallback onTap;

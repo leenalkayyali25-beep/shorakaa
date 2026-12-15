@@ -6,7 +6,7 @@ import 'logout_repo.dart';
 
 
 class LogoutRepoImpl implements LogoutRepo {
-  final String baseUrl = 'https://api.yourdomain.com/api/logout';
+  final String baseUrl = 'https://makeup2.shorakaa-sy.com/public/api/logout';
 
   @override
   Future<LogoutResponse> logout() async {

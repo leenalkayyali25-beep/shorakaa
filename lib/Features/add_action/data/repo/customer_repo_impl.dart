@@ -41,7 +41,8 @@ class AddCustomerRepositoryImpl implements AddCustomerRepository {
 
     try {
       final response = await dio.post(
-        'https://api.yourdomain.com/api/addclient',
+      
+        'https://makeup2.shorakaa-sy.com/public/api/addclient',
         data: requestBody,
         options: Options(
           sendTimeout: const Duration(seconds: 15),

@@ -37,6 +37,28 @@ class _OrderProductsViewState extends State<OrderProductsView> {
     super.initState();
     context.read<VisitCubit>().startVisitTimer(widget.customerId, widget.customerName);
     context.read<BrandsCubit>().fetchBrands();
+
+    // 🔹 فتح تبويبة "الكل" تلقائياً فور دخول صفحة الطلبيات/بدء التسوق
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        _openAllProductsTab();
+      }
+    });
+  }
+
+  Future<void> _openAllProductsTab() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ProductsView(
+          categoryId: -1, // نرسل -1 لجلب كافة المنتجات
+          cartItems: cartItems,
+        ),
+      ),
+    );
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   String _formatDuration(int totalSeconds) {
@@ -146,26 +168,15 @@ class _OrderProductsViewState extends State<OrderProductsView> {
                           // [تعديل] إضافة واحد للعدد من أجل كارد "الكل"
                           itemCount: filteredBrands.length + 1,
                           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2, mainAxisSpacing: 10, crossAxisSpacing: 5, childAspectRatio: 0.75,
+                            crossAxisCount: 2, mainAxisSpacing: 10, crossAxisSpacing: 8, childAspectRatio: 0.85,
                           ),
                           itemBuilder: (context, index) {
                             // [تعديل] رسم كارد "الكل" كأول عنصر
                             if (index == 0) {
                               return BrandCard(
                                 name: "الكل",
-                                imageUrl: "assets/icons/all_products.png", // تأكد من وجود أيقونة أو سنضع أيقونة افتراضية
-                                onTap: () async {
-                                  await Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) => ProductsView(
-                                        categoryId: -1, // نرسل -1 كإشارة لجلب الكل
-                                        cartItems: cartItems,
-                                      ),
-                                    ),
-                                  );
-                                  setState(() {});
-                                },
+                                imageUrl: "assets/icons/all_products.png",
+                                onTap: _openAllProductsTab,
                               );
                             }
 

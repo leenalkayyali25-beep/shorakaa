@@ -1,22 +1,4 @@
-// class Category {
-//   final int id;
-//   final String name;
-//
-//   Category({
-//     required this.id,
-//     required this.name,
-//   });
-//
-//   factory Category.fromJson(Map<String, dynamic> json) {
-//     return Category(
-//       id: json['id'],
-//       name: json['name'],
-//     );
-//   }
-// }
-
 import 'package:hive/hive.dart';
-// [تعديل] استيراد موديل المنتجات ليتمكن الموديل من التعرف عليه وتخزينه
 import 'package:sales_rep2/Features/products/data/models/products_model.dart';
 
 part 'category_model.g.dart';
@@ -33,7 +15,6 @@ class Category extends HiveObject {
   @HiveField(2)
   final int? brandId;
 
-  // [تعديل] إضافة حقل المنتجات لاستيعاب البيانات المتداخلة من السيرفر (Refresh)
   @HiveField(3)
   final List<Product> products;
 
@@ -41,19 +22,25 @@ class Category extends HiveObject {
     required this.id,
     required this.name,
     this.brandId,
-    required this.products, // [تعديل]
+    required this.products,
   });
 
   factory Category.fromJson(Map<String, dynamic> json, {int? brandId}) {
-    // [تعديل] تحويل قائمة المنتجات القادمة داخل الـ JSON الخاص بالتصنيف
     var productList = json['products'] as List? ?? [];
-    List<Product> productsItems = productList.map((i) => Product.fromJson(i)).toList();
+    List<Product> productsItems = [];
+    for (int i = 0; i < productList.length; i++) {
+      final pItem = productList[i];
+      if (pItem is Map<String, dynamic>) {
+        productsItems.add(Product.fromJson(pItem, index: i));
+      }
+    }
+    productsItems.sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
 
     return Category(
       id: json['id'] ?? 0,
       name: json['name'] ?? '',
       brandId: brandId ?? json['brand_id'],
-      products: productsItems, // [تعديل] ربط المنتجات المستخرجة بالتصنيف
+      products: productsItems,
     );
   }
 
@@ -62,7 +49,6 @@ class Category extends HiveObject {
       'id': id,
       'name': name,
       'brand_id': brandId,
-      // [تعديل] تحويل المنتجات أيضاً إلى Json عند الحاجة
       'products': products.map((e) => e.toJson()).toList(),
     };
   }

@@ -1,10 +1,12 @@
 class AppConstants {
-  // We use placeholder URLs for the showcase version to protect company privacy
-  static const String baseUrl = 'https://api.yourdomain.com/api';
-  
-  static const String loginEndPoint = '$baseUrl/login';
-  static const String getOrdersEndPoint = '$baseUrl/getOrders';
-  static const String addClientEndPoint = '$baseUrl/addclient';
-  static const String logoutEndPoint = '$baseUrl/logout';
-  static const String productsEndPoint = '$baseUrl/products';
+  static const String baseUrl = 'https://makeup2.shorakaa-sy.com/public/api/';
+
+  static const String loginEndPoint = 'login';
+  static const String getOrdersEndPoint = 'getOrders';
+  static const String addClientEndPoint = 'addclient';
+  static const String logoutEndPoint = 'logout';
+  static const String productsEndPoint = 'products';
+  static const String setOrderEndPoint = 'set-order';
+  static const String refreshDataEndPoint = 'RefreshData';
+  static const String checkProductEndPoint = 'CheckProduct';
 }

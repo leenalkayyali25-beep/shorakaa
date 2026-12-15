@@ -52,10 +52,34 @@ A professional mobile application built with **Flutter** to streamline sales ope
 
 ---
 
-## 📥 Installation | التحميل
+## 📥 Installation & Setup | التحميل والتشغيل
 
+### 📱 Download APK
 يمكنك تحميل نسخة الـ APK وتجربتها مباشرة من قسم الـ **Releases** في هذا المستودع.
 You can download the APK directly from the **Releases** section.
+
+---
+
+### ⚙️ How to Run Locally | كيفية التشغيل
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Leen-alkayyali/sales_rep2.git
+   cd sales_rep2
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   flutter pub get
+   ```
+
+3. **Configure Firebase (Optional):**
+   - Copy `android/app/google-services.json.example` to `android/app/google-services.json` and add your Firebase credentials if needed.
+
+4. **Run the app:**
+   ```bash
+   flutter run
+   ```
 
 ---
 

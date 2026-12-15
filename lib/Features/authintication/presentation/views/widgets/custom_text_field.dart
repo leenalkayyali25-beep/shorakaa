@@ -70,7 +70,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           fontSize: 14,
         ),
         suffixIcon: widget.isPhone
-            ? const Icon(FontAwesomeIcons.phone, size: 16)
+            ? FaIcon(FontAwesomeIcons.phone, size: 16)
             : widget.isPassword
             ? IconButton(
           icon: FaIcon(

@@ -93,7 +93,7 @@ class _ProductsViewState extends State<ProductsView> {
                         crossAxisCount: 2,
                         crossAxisSpacing: 8,
                         mainAxisSpacing: 8,
-                        childAspectRatio: 0.65,
+                        childAspectRatio: 0.78,
                       ),
                       itemBuilder: (context, index) {
                         final product = filteredProducts[index];

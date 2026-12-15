@@ -18,7 +18,7 @@ class OrderDetailsPage extends StatelessWidget {
     double totalUSD = 0;
 
     for (var product in products) {
-      final subTotal = product.price * product.pivot.quantity;
+      final subTotal = product.priceF * product.pivot.quantity;
       if (product.priceType.contains('\$') || product.priceType.toLowerCase().contains('usd')) {
         totalUSD += subTotal;
       } else {
@@ -135,7 +135,7 @@ class OrderDetailsPage extends StatelessWidget {
 
                           ...List.generate(products.length, (index) {
                             final item = products[index];
-                            final subTotal = item.price * item.pivot.quantity;
+                            final subTotal = item.priceF * item.pivot.quantity;
                             return Container(
                               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
                               decoration: BoxDecoration(
@@ -145,7 +145,7 @@ class OrderDetailsPage extends StatelessWidget {
                                 children: [
                                   Expanded(flex: 3, child: Text(item.nameAr, style: AppTheme.body.copyWith(fontSize: 12))),
                                   Expanded(flex: 1, child: Text(item.pivot.detail, style: AppTheme.body.copyWith(fontSize: 11), textAlign: TextAlign.center)),
-                                  Expanded(flex: 1, child: Text("${item.price}", style: AppTheme.body.copyWith(fontSize: 11), textAlign: TextAlign.center)),
+                                  Expanded(flex: 1, child: Text("${item.priceF}", style: AppTheme.body.copyWith(fontSize: 11), textAlign: TextAlign.center)),
                                   Expanded(flex: 1, child: Text("${item.pivot.quantity}", style: AppTheme.body.copyWith(fontSize: 11), textAlign: TextAlign.center)),
                                   Expanded(flex: 2, child: Text("${subTotal.toStringAsFixed(0)} ${item.priceType}", style: AppTheme.bodyBold.copyWith(fontSize: 11, color: Colors.green.shade700), textAlign: TextAlign.center)),
                                 ],

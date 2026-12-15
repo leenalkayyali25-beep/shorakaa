@@ -1,5 +1,10 @@
 // lib/core/utils/api_service.dart
+import 'dart:io';
+
 import 'package:dio/dio.dart';
+import 'package:dio/io.dart';
+import 'package:flutter/foundation.dart';
+
 import 'app_constants.dart'; // استيراد ملف الثوابت
 
 class ApiService {
@@ -9,12 +14,32 @@ class ApiService {
 
   ApiService(Dio dio)
       : _dio = dio..options = BaseOptions(
-    baseUrl: AppConstants.baseUrl,
+    baseUrl: AppConstants.baseUrl.endsWith('/')
+        ? AppConstants.baseUrl
+        : '${AppConstants.baseUrl}/',
     headers: {
       "Content-Type": "application/json",
       "Accept": "application/json",
     },
-  );
+  ) {
+    if (!kIsWeb && kDebugMode) {
+      final adapter = _dio.httpClientAdapter;
+      if (adapter is IOHttpClientAdapter) {
+        adapter.onHttpClientCreate = (HttpClient client) {
+          client.badCertificateCallback =
+              (X509Certificate cert, String host, int port) => true;
+          return client;
+        };
+      }
+    }
+  }
+
+  String _formatEndPoint(String endPoint) {
+    if (endPoint.startsWith('http://') || endPoint.startsWith('https://')) {
+      return endPoint;
+    }
+    return endPoint.startsWith('/') ? endPoint.substring(1) : endPoint;
+  }
 
   // POST request
   Future<Response> post({
@@ -24,7 +49,7 @@ class ApiService {
   }) async {
     try {
       final response = await _dio.post(
-        endPoint,
+        _formatEndPoint(endPoint),
         data: data,
         options: options,
       );
@@ -42,7 +67,7 @@ class ApiService {
   }) async {
     try {
       final response = await _dio.get(
-        endPoint,
+        _formatEndPoint(endPoint),
         options: Options(
           headers: headers,
         ),

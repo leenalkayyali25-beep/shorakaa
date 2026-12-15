@@ -25,13 +25,14 @@ class ProductAdapter extends TypeAdapter<Product> {
       categoryId: fields[5] as int,
       features: (fields[6] as List).cast<ProductFeature>(),
       priceType: fields[7] as String?,
+      sortOrder: fields[8] != null ? (fields[8] as int) : (fields[0] as int? ?? 0),
     );
   }
 
   @override
   void write(BinaryWriter writer, Product obj) {
     writer
-      ..writeByte(8)
+      ..writeByte(9)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -47,7 +48,9 @@ class ProductAdapter extends TypeAdapter<Product> {
       ..writeByte(6)
       ..write(obj.features)
       ..writeByte(7)
-      ..write(obj.priceType);
+      ..write(obj.priceType)
+      ..writeByte(8)
+      ..write(obj.sortOrder);
   }
 
   @override

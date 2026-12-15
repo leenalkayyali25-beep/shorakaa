@@ -49,22 +49,36 @@ class ProductCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(18),
           onTap: () => _showProductDetails(context), // جعل الكارد بالكامل يفتح التفاصيل
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            padding: const EdgeInsets.all(6),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                // صورة المنتج
+                // صورة المنتج مكبرة لأقصى حد بوضوح ضخم
                 Expanded(
-                  flex: 3,
-                  child: Center(
-                    child: CachedNetworkImage(
-                      imageUrl: product.image,
-                      fit: BoxFit.contain,
-                      placeholder: (context, url) => const Center(
-                        child: CircularProgressIndicator(strokeWidth: 2),
+                  flex: 9,
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.shade50,
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(14),
+                      child: Padding(
+                        padding: const EdgeInsets.all(2.0),
+                        child: CachedNetworkImage(
+                          imageUrl: product.image,
+                          fit: BoxFit.contain,
+                          placeholder: (context, url) => const Center(
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
+                          errorWidget: (context, url, error) => const Icon(
+                            Icons.image_not_supported,
+                            size: 52,
+                            color: Colors.grey,
+                          ),
+                        ),
                       ),
-                      errorWidget: (context, url, error) =>
-                          const Icon(Icons.image_not_supported, size: 40, color: Colors.grey),
                     ),
                   ),
                 ),
@@ -83,11 +97,11 @@ class ProductCard extends StatelessWidget {
                 const SizedBox(height: 4),
 
                 // سعر المفرق
-                _buildPriceRow("المفرق :", "${product.price} ${product.priceType ?? 'ل.س'}"),
+                _buildPriceRow("المفرق :", "${product.priceF} ${product.priceType ?? 'ل.س'}"),
                 const SizedBox(height: 2),
 
                 // سعر المستهلك
-                _buildPriceRow("المستهلك :", "${product.priceF} ${product.priceType ?? 'ل.س'}"),
+                _buildPriceRow("المستهلك :", "${product.price} ${product.priceType ?? 'ل.س'}"),
                 
                 const SizedBox(height: 8),
 

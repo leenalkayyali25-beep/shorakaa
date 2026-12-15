@@ -20,7 +20,9 @@ class Product extends HiveObject {
   @HiveField(6)
   final List<ProductFeature> features;
   @HiveField(7)
-  final String? priceType; 
+  final String? priceType;
+  @HiveField(8)
+  final int sortOrder;
 
   Product({
     required this.id,
@@ -31,18 +33,48 @@ class Product extends HiveObject {
     required this.categoryId,
     required this.features,
     this.priceType,
+    this.sortOrder = 0,
   });
 
-  factory Product.fromJson(Map<String, dynamic> json) {
+  factory Product.fromJson(Map<String, dynamic> json, {int? index}) {
+    int? explicitSort;
+
+    // 1. القراءة المباشرة من كائن المنتج الأساسي
+    for (var key in ['sort', 'sort_order', 'order', 'sort_order_index']) {
+      if (json[key] != null) {
+        final val = int.tryParse(json[key].toString());
+        if (val != null) {
+          explicitSort = val;
+          break;
+        }
+      }
+    }
+
+    // 2. القراءة من كائن pivot المفصلي إذا وجد
+    if (explicitSort == null && json['pivot'] != null && json['pivot'] is Map) {
+      final pivotMap = json['pivot'] as Map;
+      for (var key in ['sort', 'sort_order', 'order']) {
+        if (pivotMap[key] != null) {
+          final pSort = int.tryParse(pivotMap[key].toString());
+          if (pSort != null) {
+            explicitSort = pSort;
+            break;
+          }
+        }
+      }
+    }
+
+    final finalSort = explicitSort ?? (index ?? 0);
+
     return Product(
-      id: json['id'],
+      id: (json['id'] as num?)?.toInt() ?? 0,
       name: json['name_ar'] ?? json['name'] ?? '',
       image: json['image'] ?? '',
       price: json['price'] ?? 0,
       priceF: json['price_f'] ?? 0,
-      categoryId: json['category_id'],
-      // [تعديل] التحقق من مفاتيح بديلة قد يرسلها السيرفر
-      priceType: json['price_type'] ?? json['currency'] ?? json['price_unit'] ?? 'ل.س', 
+      categoryId: (json['category_id'] as num?)?.toInt() ?? 0,
+      priceType: json['price_type'] ?? json['currency'] ?? json['price_unit'] ?? 'ل.س',
+      sortOrder: finalSort,
       features: json['features'] != null
           ? List<ProductFeature>.from(
         json['features'].map((x) => ProductFeature.fromJson(x)),
@@ -60,6 +92,7 @@ class Product extends HiveObject {
       'price_f': priceF,
       'category_id': categoryId,
       'price_type': priceType,
+      'sort_order': sortOrder,
       'features': features.map((x) => x.toJson()).toList(),
     };
   }

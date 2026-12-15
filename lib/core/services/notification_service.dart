@@ -79,7 +79,7 @@ class NotificationService {
       if (sellerId == null || sellerId == 0) return;
 
       await _dio.post(
-        'https://api.yourdomain.com/api/register-id',
+        'https://makeup2.shorakaa-sy.com/public/api/register-id',
         options: Options(
           headers: {'Content-Type': 'application/json'},
           sendTimeout: const Duration(seconds: 5),
